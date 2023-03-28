@@ -7,14 +7,24 @@ import {
 import classNames from "classnames";
 import styles from "./Questions.module.css";
 import Image from "next/image";
-import { QuestionsProps } from "./QuestionZero";
+import { QuestionProps } from "./QuestionZero";
+import { ChangeEventHandler } from "react";
+import { SET_FIRST_NAME } from "@/reducers";
+import { useQuestionReducer } from "@/hooks";
 
 export function QuestionOne({
   inView,
   inViewSlide,
   outView,
   outViewSlide,
-}: QuestionsProps) {
+}: QuestionProps) {
+  const { state, dispatch } = useQuestionReducer();
+  const { firstName } = state;
+
+  const handleInputChange: ChangeEventHandler<HTMLInputElement> = (event) => {
+    dispatch({ type: SET_FIRST_NAME, payload: event.target.value });
+  };
+
   return (
     <QuestionBox
       className={classNames({
@@ -26,10 +36,19 @@ export function QuestionOne({
         [styles["in-view__down"]]: inViewSlide === "down",
       })}
     >
-      <QuestionNumHeading />
-      <QuestionInputText />
+      <QuestionNumHeading questionNum={1}>
+        What&apos;s your first name? *
+      </QuestionNumHeading>
+
+      <QuestionInputText
+        placeholder="Type your answer here..."
+        value={firstName}
+        onChange={handleInputChange}
+      />
+
       <BtnContainer
         className={classNames(styles["btn-container"], styles["ok"])}
+        showPressEnter={true}
       >
         OK{" "}
         <Image
