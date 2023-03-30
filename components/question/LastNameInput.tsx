@@ -1,5 +1,5 @@
 import { SET_LAST_NAME } from "@/reducers";
-import { ChangeEventHandler, useEffect, useRef } from "react";
+import { ChangeEventHandler } from "react";
 import {
   BtnContainer,
   Error,
@@ -12,16 +12,11 @@ import Image from "next/image";
 import { useQuestions, useSharedStates } from "@/contexts";
 
 export function LastNameInput() {
-  const { errorMsg: error, setErrorMsg } = useSharedStates();
+  const { errorMsg: error, setErrorMsg, handleOkClick } = useSharedStates();
   const { state, dispatch } = useQuestions();
 
   const errorMsg = error.lastName ?? "";
   const { firstName, lastName } = state;
-  const inputTextRef = useRef<HTMLInputElement>(null);
-
-  useEffect(() => {
-    inputTextRef.current?.focus();
-  }, []);
 
   const handleInputChange: ChangeEventHandler<HTMLInputElement> = (event) => {
     errorMsg &&
@@ -44,7 +39,6 @@ export function LastNameInput() {
         placeholder="Type your answer here..."
         value={lastName}
         onChange={handleInputChange}
-        ref={inputTextRef}
       />
 
       {errorMsg && <Error message={errorMsg} />}
@@ -53,6 +47,7 @@ export function LastNameInput() {
         <BtnContainer
           className={classNames(styles["btn-container"], styles["ok"])}
           showPressEnter={true}
+          onClick={handleOkClick}
         >
           OK{" "}
           <Image
